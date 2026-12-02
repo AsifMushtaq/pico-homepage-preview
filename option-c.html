@@ -211,6 +211,52 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
   .sim img,.fx,.pillar img{transition:none}
 }
 
+/* ---- round 5: partners, notices, footer ---- */
+.plogos{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
+.plogos li{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:20px 10px 14px;text-align:center;background:#fff;color:#14173B}
+.plogos .pl{display:grid;place-items:center;height:62px;width:100%}
+.plogos img{width:auto;height:auto;max-width:min(112px,100%);max-height:58px;object-fit:contain}
+.plogos .pn{line-height:1.3}
+.notices ul{list-style:none}
+.notices li{display:grid;grid-template-columns:clamp(92px,10vw,140px) minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:13px 0}
+.notices li a{font-weight:700;text-decoration:none}
+.notices li a:hover{text-decoration:underline;text-underline-offset:4px}
+.site-foot{display:block;padding:0;border:0}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1.25fr 1.25fr;gap:clamp(24px,4vw,56px);padding-block:clamp(36px,5vw,64px)}
+.f-brand img{display:block;height:64px;width:auto;margin-bottom:14px}
+.f-brand b{display:block;font-size:1.12em;line-height:1.2}
+.f-brand p{font-size:.93em;line-height:1.45;margin-top:14px;max-width:34ch}
+.f-brand p span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.72;margin-bottom:3px}
+.site-foot h4{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+.site-foot ul{list-style:none;display:grid;gap:9px}
+.site-foot a{text-decoration:none}
+.site-foot a:hover{text-decoration:underline;text-underline-offset:4px}
+.site-foot .fc p{font-size:.95em;line-height:1.5;margin-bottom:10px}
+.nl{display:flex;gap:8px;margin-top:4px}
+.nl input{flex:1;min-width:0;font:inherit;font-size:15px;padding:11px 13px;border:1.5px solid currentColor;background:transparent;color:inherit}
+.nl button{font:inherit;font-size:15px;font-weight:800;padding:11px 15px;border:0;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.foot-base{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:18px 34px}
+@media (max-width:1000px){.plogos{grid-template-columns:repeat(4,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.plogos{grid-template-columns:repeat(2,minmax(0,1fr))}.notices li{grid-template-columns:1fr;gap:3px}.foot-grid{grid-template-columns:1fr}.foot-base{padding-bottom:110px}}
+
+.plogos{gap:10px;margin-top:clamp(28px,4vw,52px)}
+.plogos li{border-radius:16px}
+.plogos .pn{font-size:12px;color:#3B4A43}
+.notices{margin-top:clamp(28px,4vw,48px)}
+.notices h3{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.notices ul{border-top:1px solid rgba(255,255,255,.4)}
+.notices li{border-bottom:1px solid var(--line)}
+.notices .nd,.notices .nt{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.notices li a:hover{color:var(--amber)}
+.site-foot{background:#040B08;border-top:1px solid var(--line);color:#DCE6E0;padding-block:0!important}
+.f-brand img{background:#fff;border-radius:12px;padding:6px 8px}
+.f-brand b{color:#fff}
+.site-foot h4{color:var(--amber)}
+.nl input{border-radius:999px;border-color:rgba(255,255,255,.45)}
+.nl button{background:var(--amber);color:#111;border-radius:999px}
+.foot-base{border-top:1px solid var(--line);color:var(--muted)}
+
 /* ---- shared version: permanent label and phone-width fixes ---- */
 .mockbar b{font-weight:800}
 .mockbar{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
@@ -387,6 +433,15 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
         <a href="#"><img src="k-chart.jpg" alt="A health worker points to an eye chart while a child covers one eye." style="object-position:50% 30%"><div><span class="mono">Community eye care · October 2022</span><b>World Sight Day camp in Charsadda: 700 people screened</b><span class="mono">Hayatabad Medical Complex</span></div></a>
         <a href="#"><img src="k-walk2.jpg" alt="Students in white coats carry placards on an awareness walk."><div><span class="mono">Community eye care · March 2023</span><b>World Glaucoma Week awareness walk</b><span class="mono">Hayatabad Medical Complex</span></div></a>
       </div>
+      <div class="notices">
+        <h3>Latest notices</h3>
+        <ul>
+          <li><span class="nd">4 Sep 2026</span><a href="#">Provisional merit list: Ophthalmic Technician Course (OTC) 2026-27</a><span class="nt">Merit lists</span></li>
+          <li><span class="nd">13 Nov 2025</span><a href="#">Diabetic Retinopathy Symposium at the PICO conference hall</a><span class="nt">Events</span></li>
+          <li><span class="nd">Nov 2025</span><a href="#">Admissions open: BS Optometry, second round</a><span class="nt">Admissions</span></li>
+        </ul>
+        <a class="arrow" href="#">All notices →</a>
+      </div>
     </div>
   </section>
 
@@ -421,6 +476,31 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
     </div>
   </section>
 
+  <section style="padding-top:0">
+    <div class="wrap">
+      <span class="eyebrow mono">Our partners</span>
+      <h2>The organisations PICO works with.</h2>
+      <ul class="plogos">
+        <li><span class="pl"><img src="pl-pakistan.svg" alt=""></span><span class="pn">Government of Pakistan</span></li>
+        <li><span class="pl"><img src="pl-kp.jpg" alt=""></span><span class="pn">Government of Khyber Pakhtunkhwa</span></li>
+        <li><span class="pl"><img src="pl-kmu.png" alt=""></span><span class="pn">Khyber Medical University</span></li>
+        <li><span class="pl"><img src="pl-who.svg" alt=""></span><span class="pn">World Health Organization</span></li>
+        <li><span class="pl"><img src="pl-lshtm.svg" alt=""></span><span class="pn">London School of Hygiene &amp; Tropical Medicine</span></li>
+        <li><span class="pl"><img src="pl-iceh.jpg" alt=""></span><span class="pn">International Centre for Eye Health</span></li>
+        <li><span class="pl"><img src="pl-iapb.png" alt=""></span><span class="pn">International Agency for the Prevention of Blindness</span></li>
+        <li><span class="pl"><img src="pl-v2020.png" alt=""></span><span class="pn">VISION 2020: The Right to Sight</span></li>
+        <li><span class="pl"><img src="pl-ico.png" alt=""></span><span class="pn">International Council of Ophthalmology</span></li>
+        <li><span class="pl"><img src="pl-cbm.svg" alt=""></span><span class="pn">CBM</span></li>
+        <li><span class="pl"><img src="pl-sightsavers.svg" alt=""></span><span class="pn">Sightsavers</span></li>
+        <li><span class="pl"><img src="pl-lftw.svg" alt=""></span><span class="pn">Light for the World</span></li>
+        <li><span class="pl"><img src="pl-fhf.jpg" alt=""></span><span class="pn">The Fred Hollows Foundation</span></li>
+        <li><span class="pl"><img src="pl-ecf.png" alt=""></span><span class="pn">Eye Care Foundation</span></li>
+        <li><span class="pl"><img src="pl-wilde.jpg" alt=""></span><span class="pn">Wilde Ganzen</span></li>
+        <li><span class="pl"><img src="pl-lions.svg" alt=""></span><span class="pn">Lions Clubs International</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="partner">
     <div class="wrap p-grid">
       <div>
@@ -428,7 +508,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
         <h2>Partner with PICO.</h2>
         <p>We bring a teaching institute, a surgical training centre, an eye bank, survey teams and a network of district eye departments. Partners have brought funding, expertise and scale since the 1990s.</p>
         <a class="btn dark" href="#">How to work with us →</a>
-        <p class="names mono">Government of Khyber Pakhtunkhwa · Khyber Medical University · International Centre for Eye Health · Sightsavers · The Fred Hollows Foundation · CBM · Light for the World · IAPB</p>
+        
       </div>
       <div>
         <span class="eyebrow mono">Where we want to go <span class="draft">Draft for the director</span></span>
@@ -459,9 +539,31 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
   </section>
 </main>
 
-<footer class="wrap mono">
-  <span>© 2026 Pakistan Institute of Community Ophthalmology</span>
-  <span>Mockup. Wording and figures are for design review, not publication.</span>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="f-brand">
+      <img src="pico-logo.png" alt="">
+      <b>Pakistan Institute of Community Ophthalmology</b>
+      <p><span>Our vision</span>Improving quality of life by eliminating avoidable blindness.</p>
+      <p><span>Our mission</span>Work towards an enabling environment which contributes towards strengthening eye health system.</p>
+    </div>
+    <div>
+      <h4>Quick links</h4>
+      <ul><li><a href="#">About PICO</a></li><li><a href="#">Programmes</a></li><li><a href="#">Announcements</a></li><li><a href="#">Downloads</a></li><li><a href="#">Journal (JCCO)</a></li><li><a href="#">Contact us</a></li></ul>
+    </div>
+    <div class="fc">
+      <h4>Contact us</h4>
+      <p>Hayatabad Medical Complex, Phase-4, Hayatabad, Peshawar, Pakistan</p>
+      <p>Phone +92-91-9217376-80<br>Fax +92-91-9217413<br>info@pico.org.pk</p>
+      <p>Monday to Friday, 8:00 am to 4:00 pm</p>
+    </div>
+    <div class="fc">
+      <h4>Newsletter</h4>
+      <p>Our news and announcements by email.</p>
+      <form class="nl" onsubmit="return false"><label class="sr" for="nl-email">Email address</label><input id="nl-email" type="email" placeholder="Email address" autocomplete="email"><button type="submit">Subscribe</button></form>
+    </div>
+  </div>
+  <div class="wrap foot-base mono"><span>© 2026 Pakistan Institute of Community Ophthalmology</span><span>Mockup. Wording and figures are for design review, not publication.</span></div>
 </footer>
 
 <script>
