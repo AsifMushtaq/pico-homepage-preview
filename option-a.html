@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>PICO Homepage Option A (design mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,200..800;1,200..800&family=Atkinson+Hyperlegible+Mono:wght@200..800&display=swap" rel="stylesheet">
+<style>
+/* Direction A: The Chart. The type scale is a real acuity chart:
+   6/60 : 6/36 : 6/24 : 6/18 : 6/12 : 6/9 : 6/6  =  10 : 6 : 4 : 3 : 2 : 1.5 : 1 */
+:root{
+  --paper:#FFFFFF; --paper-2:#F0F4F1; --ink:#14173B; --ink-2:#4B5068; --rule:rgba(20,23,59,.16);
+  --green:#0A6B45; --green-deep:#073F2B; --c2:#24146B; --accent:#F5B82E; --duo-red:var(--accent); --duo-green:var(--green);
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --u:clamp(12px,1.11vw,16px);
+  --s6:var(--u); --s9:calc(var(--u)*1.5); --s12:calc(var(--u)*2); --s18:calc(var(--u)*3);
+  --s24:calc(var(--u)*4); --s36:calc(var(--u)*6); --s60:calc(var(--u)*10);
+  --pad:clamp(20px,4.4vw,64px);
+}
+/* Three colour combinations, switchable from the mockup pill. Default is PICO's own logo colours. */
+html[data-pal="forest"]{--paper:#F7F4EC;--paper-2:#EEE9DC;--ink:#0E1512;--ink-2:#414C46;--rule:rgba(14,21,18,.16);--green:#0B5D3B;--green-deep:#06331F;--c2:#0E1512;--accent:#D9A21B}
+html[data-pal="indigo"]{--paper:#FBFBFF;--paper-2:#EEEFFA;--ink:#15143C;--ink-2:#4C4B6E;--rule:rgba(21,20,60,.16);--green:#2B1E8F;--green-deep:#170F52;--c2:#0A7A57;--accent:#22B685}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+.mockbar button{font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:5px 9px;margin-left:4px;cursor:pointer}
+.mockbar button[aria-pressed=true]{background:#fff;color:#111}
+/* photographs */
+.strip{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:10px;margin-top:0}
+.strip figure{margin:0}
+.strip img{display:block;width:100%;height:clamp(170px,20vw,290px);object-fit:cover}
+figcaption.mono{margin-top:8px;color:var(--ink-2);font-size:calc(var(--u)*.66)}
+.pillar .ph{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:calc(var(--u)*1.5)}
+.cover{float:right;width:112px;margin:0 0 14px 20px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.card .list{clear:both}
+.dir{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(24px,4.5vw,72px);align-items:center;padding-left:clamp(54px,6.5vw,92px)}
+.dir figure{margin:0}
+.dir img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 10%;border-bottom:8px solid var(--green)}
+.dir blockquote{font-size:var(--s12);line-height:1.14;font-weight:800;letter-spacing:-.02em;max-width:27ch}
+.dir-p{margin-top:calc(var(--u)*1.2);max-width:60ch;color:var(--ink-2)}
+.dir-n{margin-top:calc(var(--u)*1.5);font-size:calc(var(--u)*1.15)}
+.dir-n .mono{color:var(--ink-2)}
+.news{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*1.5)}
+.news a{display:block;text-decoration:none}
+.news img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:12px}
+.news b{display:block;font-size:calc(var(--u)*1.18);line-height:1.2;letter-spacing:-.01em;margin:6px 0 8px}
+.news .mono{color:var(--ink-2);display:block}
+.news a:hover b{text-decoration:underline;text-underline-offset:4px}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:var(--s6);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.clip{overflow:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--duo-red);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:var(--pad)}
+.mono{font-family:var(--mono);font-size:calc(var(--u)*.78);letter-spacing:.06em;text-transform:uppercase}
+
+/* mockup bar */
+.mockbar{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;gap:16px;align-items:center;background:#111;color:#fff;font:500 12px/1 var(--mono);letter-spacing:.04em;padding:11px 14px;border-radius:99px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.mockbar a{color:#fff;text-underline-offset:3px}
+
+/* duochrome hairline */
+.duo{height:6px;background:linear-gradient(90deg,var(--green) 0 50%,var(--c2) 50% 100%)}
+
+/* header */
+.util{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:10px;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.util nav{display:flex;gap:22px;align-items:center}
+.util a{text-decoration:none}
+.util a:hover{text-decoration:underline}
+.sizer{display:inline-flex;border:1px solid var(--ink);border-radius:2px;overflow:hidden}
+.sizer button{font:700 13px/1 var(--sans);background:none;border:0;border-right:1px solid var(--ink);padding:6px 9px;cursor:pointer;color:var(--ink)}
+.sizer button:last-child{border-right:0}
+.sizer button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-block:18px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:58px;width:auto}
+.brand b{display:block;font-size:calc(var(--u)*1.02);line-height:1.15;font-weight:800;letter-spacing:-.005em}
+.brand span{display:block;font-family:var(--mono);font-size:calc(var(--u)*.72);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:4px}
+.main-nav{display:flex;align-items:center;gap:clamp(14px,2vw,30px);font-weight:600}
+.main-nav a{text-decoration:none;padding-block:6px;border-bottom:3px solid transparent}
+.main-nav a:hover,.main-nav a[aria-current]{border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 var(--s6)/1 var(--sans);text-decoration:none;padding:14px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--paper)!important;border-radius:2px}
+.btn:hover{background:var(--green);border-color:var(--green)}
+
+/* the chart (hero) */
+.chart{position:relative;padding-block:clamp(28px,5vw,64px) clamp(36px,6vw,80px)}
+.ring{position:absolute;right:calc(var(--pad)*-1 - 5.5vw);top:clamp(0px,.8vw,12px);width:min(33.4vw,480px);aspect-ratio:1;color:var(--green);z-index:0}
+.ring img{position:absolute;left:19%;top:19%;width:62%;height:62%;border-radius:50%;object-fit:cover;object-position:42% 40%}
+.ring svg{position:absolute;inset:0;display:block;width:100%;height:100%;mix-blend-mode:multiply;animation:turn 20s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes turn{0%,21%{transform:rotate(0)}25%,46%{transform:rotate(90deg)}50%,71%{transform:rotate(180deg)}75%,96%{transform:rotate(270deg)}100%{transform:rotate(360deg)}}
+.row{position:relative;z-index:1;display:grid;grid-template-columns:clamp(54px,6.5vw,92px) 1fr;align-items:baseline;opacity:0;filter:blur(12px);animation:focus .95s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*120ms)}
+@keyframes focus{to{opacity:1;filter:blur(0)}}
+.ac{font-family:var(--mono);font-size:calc(var(--u)*.8);letter-spacing:.04em;color:var(--green);font-weight:600}
+.claim{font-weight:800;letter-spacing:-.035em}
+.claim .row{line-height:.98}
+.r60 .ln{font-size:var(--s60)} .r36 .ln{font-size:var(--s36)} .r24 .ln{font-size:var(--s24);letter-spacing:-.03em} .r18 .ln{font-size:var(--s18);letter-spacing:-.025em}
+.claim .row+.row{margin-top:calc(var(--u)*.55)}
+.fine{margin-top:calc(var(--u)*2.2)}
+.fine .row{padding-block:calc(var(--u)*.7)}
+.r12 .ln{font-size:var(--s12);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.r9 .ln{font-size:var(--s9);font-weight:500;line-height:1.25;color:var(--ink-2)}
+.r6 .ln{font-size:var(--s6);max-width:74ch}
+.bar-green{border-bottom:4px solid var(--duo-green)} .bar-red{border-bottom:4px solid var(--duo-red)}
+.src{font-family:var(--mono);font-size:.72em;font-weight:600;vertical-align:super;line-height:0;text-decoration:none;color:var(--green);padding:0 2px}
+.src:hover{background:var(--green);color:var(--paper)}
+.cta{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px;margin-top:calc(var(--u)*2.6);padding-left:clamp(54px,6.5vw,92px)}
+.plate{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink)}
+.plate a{display:flex;align-items:center;justify-content:space-between;gap:26px;min-width:230px;padding:22px 22px;font-weight:800;font-size:calc(var(--u)*1.25);color:#fff;text-decoration:none;letter-spacing:-.01em}
+.plate a:first-child{background:var(--c2)} .plate a:last-child{background:var(--green)}
+.plate a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:3px}
+.plate-cap{color:var(--ink-2);margin-top:8px}
+.text-link{font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px;padding-bottom:22px}
+
+/* section scaffolding */
+section{border-top:1px solid var(--ink)}
+.sec-head{display:grid;grid-template-columns:clamp(54px,6.5vw,92px) 1fr auto;align-items:baseline;gap:0 0;padding-block:calc(var(--u)*1.5) calc(var(--u)*2.4)}
+.sec-head h2{font-size:var(--s18);line-height:1.02;letter-spacing:-.03em;font-weight:800}
+.sec-head .mono{color:var(--ink-2)}
+.pad-b{padding-bottom:clamp(40px,6vw,84px)}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.stat{padding:calc(var(--u)*1.6) calc(var(--u)*1.6) calc(var(--u)*2);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);position:relative;background:var(--paper)}
+.stat:hover{background:var(--paper-2)}
+.stat .tag{display:flex;justify-content:space-between;align-items:center;color:var(--ink-2)}
+.stat .tag svg{width:18px;height:18px;color:var(--ink)}
+.stat .num{font-family:var(--sans);font-weight:800;font-variant-numeric:tabular-nums;font-size:var(--s24);letter-spacing:-.035em;line-height:1;margin:calc(var(--u)*1.4) 0 calc(var(--u)*.8)}
+.stat p{max-width:36ch}
+.stat .when{display:block;margin-top:calc(var(--u)*.9);color:var(--green);font-weight:600}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.pillar{padding:calc(var(--u)*2) calc(var(--u)*2) calc(var(--u)*2.4) 0;border-right:1px solid var(--rule)}
+.pillar+.pillar{padding-left:calc(var(--u)*2)}
+.pillar:last-child{border-right:0}
+.pillar .e{width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);color:var(--ink);display:block;margin-bottom:calc(var(--u)*1.6)}
+.pillar h3{font-size:var(--s12);letter-spacing:-.02em;line-height:1.05;font-weight:800;margin:6px 0 12px}
+.pillar ul{list-style:none;margin-top:calc(var(--u)*1.2);border-top:1px solid var(--rule)}
+.pillar li a{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-weight:600}
+.pillar li a:hover{color:var(--green)}
+.e-note{grid-column:1/-1;margin-top:calc(var(--u)*1.6);color:var(--ink-2);padding-left:0}
+
+/* professionals */
+.pro{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px)}
+.card{background:var(--paper-2);padding:calc(var(--u)*2)}
+.card h3{font-size:var(--s9);font-weight:800;letter-spacing:-.015em;margin:8px 0 14px}
+.list{list-style:none;border-top:1px solid var(--ink)}
+.list li{display:grid;grid-template-columns:1fr auto;gap:18px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.list a{text-decoration:none;font-weight:600;line-height:1.3}
+.list a:hover{text-decoration:underline}
+.list .mono{color:var(--ink-2);white-space:nowrap;padding-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{font:600 calc(var(--u)*.82)/1 var(--sans);border:1.5px solid var(--ink);padding:8px 11px;border-radius:99px;background:none}
+.chip.on{background:var(--ink);color:var(--paper)}
+.more{display:inline-block;margin-top:18px;font-weight:700;text-underline-offset:5px}
+
+/* timeline */
+.time{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--rule)}
+.time div{padding:calc(var(--u)*1.2) calc(var(--u)*1.2) calc(var(--u)*1.6) 0;border-bottom:1px solid var(--rule);position:relative}
+.time div::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink)}
+.time b{display:block;font-family:var(--mono);font-size:var(--s9);letter-spacing:-.03em;margin:10px 0 6px}
+.time p{font-size:calc(var(--u)*.92);line-height:1.38;max-width:26ch}
+.time .hl::before{background:var(--duo-red)}
+
+/* partner */
+.partner{background:var(--green-deep);color:var(--paper);border-top:0}
+.partner .sec-head .mono,.partner .mono{color:#bfe3cf}
+.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px)}
+.partner h2{font-size:var(--s24);letter-spacing:-.035em;line-height:.98;font-weight:800;margin-bottom:18px}
+.partner p{max-width:52ch;color:#e6efe9}
+.btn-inv{background:var(--paper);color:var(--ink)!important;border-color:var(--paper);margin-top:26px}
+.asp{list-style:none;counter-reset:a;border-top:1px solid rgba(255,255,255,.3)}
+.asp li{counter-increment:a;display:grid;grid-template-columns:54px 1fr;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.18);font-weight:600;font-size:calc(var(--u)*1.1)}
+.asp li::before{content:"0" counter(a);font-family:var(--mono);color:#8fd0ab;font-size:calc(var(--u)*.85)}
+.names{margin-top:26px;color:#cfe3d7;line-height:1.9}
+.draft{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:#F2B233;color:#111;padding:4px 7px;margin-left:8px;vertical-align:middle}
+
+/* sources + footer */
+.sources ol{columns:2;column-gap:56px;padding-left:22px;font-size:calc(var(--u)*.9);color:var(--ink-2)}
+.sources li{break-inside:avoid;margin-bottom:9px}
+footer{border-top:1px solid var(--ink);padding-block:26px 40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--ink-2)}
+
+@media (max-width:860px){
+  .main-nav{display:none}
+  .stats,.pillars,.pro,.partner-grid{grid-template-columns:1fr}
+  .pillar,.pillar+.pillar{padding-left:0;border-right:0;border-bottom:1px solid var(--rule)}
+  .time{grid-template-columns:repeat(2,1fr)}
+  .sources ol{columns:1}
+  .ring{opacity:.35}
+  .plate{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .row{animation:none;opacity:1;filter:none}
+  .ring svg{animation:none}
+  html{scroll-behavior:auto}
+}
+/* buttons shared by both revisions */
+.hbtns{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+.hbtns a{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:calc(var(--u)*1.12);line-height:1;text-decoration:none;padding:calc(var(--u)*.95) calc(var(--u)*1.25);border:2px solid var(--ink);border-radius:2px}
+.hbtns .b1{background:var(--ink);color:#fff}
+.hbtns .b2{background:var(--green);border-color:var(--green);color:#fff}
+.hbtns .b3{border-color:transparent;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;padding-inline:8px}
+.hbtns a:hover{filter:brightness(1.12)}
+
+/* Revision 1: the chart, tightened. Each line is a whole sentence. */
+.v1{--lab:clamp(44px,6.5vw,92px);padding-block:clamp(18px,2.8vw,40px) clamp(28px,4vw,56px)}
+.v1 .hl{display:grid;grid-template-columns:var(--lab) 1fr;align-items:baseline}
+.v1 .ac{font-size:calc(var(--u)*.92);letter-spacing:.02em}
+.v1 h1{font-weight:800;letter-spacing:-.035em}
+.v1 .a{font-size:clamp(28px,6.5vw,96px);line-height:1.02}
+.v1 .b{font-size:clamp(19px,4vw,58px);line-height:1.08;letter-spacing:-.03em;color:var(--green);margin-top:.14em}
+.v1 .lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,41%);gap:clamp(22px,4vw,60px);align-items:start;margin-top:calc(var(--u)*1.6);padding-top:calc(var(--u)*1.7);border-top:4px solid var(--green)}
+.v1 .rows .hl{padding-block:calc(var(--u)*.9);border-bottom:1px solid var(--rule)}
+.v1 .rows .hl:first-child{padding-top:0}
+.v1 .rows .hl:last-child{border-bottom:0}
+.v1 .r-lede p{font-size:clamp(16px,1.65vw,24px);line-height:1.36;font-weight:600;letter-spacing:-.01em;max-width:30em}
+.v1 .r-cred p{font-family:var(--mono);font-size:calc(var(--u)*.8);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);line-height:1.6}
+.v1 .r-fine p{font-size:calc(var(--u)*.98);color:var(--ink-2);max-width:60ch}
+.v1 figure{position:relative;margin:0}
+.v1 figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:35% 40%}
+.v1 .badge{position:absolute;right:calc(var(--u)*-1.6);top:calc(var(--u)*-2.4);width:calc(var(--u)*7);height:auto;color:var(--accent);animation:turn 20s cubic-bezier(.6,0,.2,1) infinite}
+
+@media (max-width:860px){.v1 .lower{grid-template-columns:1fr}.v1 .badge{right:8px}}
+
+/* ---- shared version: permanent label and phone-width fixes ---- */
+.mockbar b{font-weight:800}
+.mockbar{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+@media (max-width:700px){
+  .mockbar{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));border-radius:14px;flex-wrap:wrap;gap:6px 10px;padding:8px 11px;font-size:10.5px;line-height:1.35}
+  .mockbar button{padding:4px 7px;margin-left:3px}
+}
+
+@media (max-width:700px){
+  .util>span{display:none}
+  .util nav{width:100%;justify-content:space-between;gap:10px}
+  .util nav a:nth-of-type(2),.util nav a:nth-of-type(3){display:none}
+  .brand img{height:46px}
+  .dir{grid-template-columns:1fr;padding-left:0}
+  .dir figure{max-width:250px}
+  .strip{grid-template-columns:1fr 1fr}
+  .strip img{height:36vw}
+  .news{grid-template-columns:1fr 1fr}
+  .sec-head{grid-template-columns:40px 1fr}
+  .sec-head>.mono{display:none}
+  .cover{width:84px}
+  .v1 .hbtns a{padding:13px 15px}
+  .time{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="mockbar"><span><b>Design mockup</b> · not the official PICO website · Option A</span><span>Colours:<button type="button" data-pal="" aria-pressed="true">PICO</button><button type="button" data-pal="forest">Forest</button><button type="button" data-pal="indigo">Indigo</button></span></div>
+<div class="duo" aria-hidden="true"></div>
+
+<header class="wrap">
+  <div class="util mono">
+    <span>Hayatabad Medical Complex, Peshawar</span>
+    <nav aria-label="Utility">
+      <a href="#">Notices</a><a href="#">Downloads</a><a href="#">Contact</a><a href="#">Partner with us</a>
+      <span class="sizer" role="group" aria-label="Text size">
+        <button type="button" data-u=".9">A</button><button type="button" data-u="1" aria-pressed="true" style="font-size:15px">A</button><button type="button" data-u="1.15" style="font-size:18px">A</button>
+      </span>
+    </nav>
+  </div>
+  <div class="head">
+    <a class="brand" href="#">
+      <img src="pico-logo.png" alt="">
+      <span style="all:unset"><b>Pakistan Institute of<br>Community Ophthalmology</b><span>PICO · Peshawar</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="#">Education</a><a href="#">Research</a><a href="#">Community eye care</a><a href="#">Impact</a><a href="#">About</a><a href="#">News</a>
+      <a class="btn" href="#">Admissions <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap v1">
+    <h1>
+      <span class="hl a"><span class="ac">6/60</span><span>We measure blindness.</span></span>
+      <span class="hl b"><span class="ac">6/36</span><span>Then we train the people who end it.</span></span>
+    </h1>
+    <div class="lower">
+      <div class="rows">
+        <div class="hl r-lede"><span class="ac">6/18</span><p>The Pakistan Institute of Community Ophthalmology trains eye-care professionals, researches blindness and takes eye care to the districts of Khyber Pakhtunkhwa.</p></div>
+        <div class="hl r-cta js-cta"><span class="ac">6/12</span><div class="hbtns"><a class="b1" href="#">Study at PICO <span aria-hidden="true">→</span></a><a class="b2" href="#">Partner with us <span aria-hidden="true">→</span></a><a class="b3" href="#">Research and resources</a></div></div>
+        <div class="hl r-cred"><span class="ac">6/9</span><p>Teaching since 1994 · Affiliated with Khyber Medical University · Hayatabad Medical Complex, Peshawar</p></div>
+        <div class="hl r-fine"><span class="ac">6/6</span><p>On an eye chart, blindness means not seeing the top line from three metres. In Pakistan's national survey that was 2.7% of adults aged 30 and over.<a class="src" href="#">1</a></p></div>
+      </div>
+      <figure>
+        <img src="k-chart.jpg" alt="A health worker points to an eye chart while a child covers one eye." style="object-position:45% 30%">
+        <svg class="badge" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(194.32 50 50)"/></svg>
+        <figcaption class="mono">Vision test at the PICO free eye camp, 2022 · Photo: Hayatabad Medical Complex</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap" style="padding-bottom:clamp(36px,6vw,84px)">
+    <div class="strip">
+      <figure><img src="a-screen2.jpg" alt="A PICO staff member tests a patient's eyes with an autorefractor."><figcaption class="mono">Eye screening at PICO, 2013 · PICO archive</figcaption></figure>
+      <figure><img src="k-screen1.jpg" alt="Students in white coats register patients under a World Glaucoma Week banner."><figcaption class="mono">World Glaucoma Week camp, March 2022 · Hayatabad Medical Complex</figcaption></figure>
+      <figure><img src="a-grads.jpg" alt="Graduates in gowns outside the PICO building."><figcaption class="mono">Convocation, 2018 · PICO archive</figcaption></figure>
+      <figure><img src="k-walk.jpg" alt="Students in white coats hold an awareness walk banner outside the PICO building." style="object-position:50% 60%"><figcaption class="mono">Awareness walk outside PICO, March 2023 · Hayatabad Medical Complex</figcaption></figure>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap pad-b">
+      <div class="sec-head"><span class="ac">01</span><h2>PICO in numbers</h2><span class="mono">Every figure carries its year and source</span></div>
+      <div class="stats">
+        <div class="stat"><div class="tag mono"><span>National survey</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(14.32 50 50)"/></svg></div><div class="num">16,507</div><p>adults examined in Pakistan's national blindness and visual impairment survey.<a class="src" href="#s1">1</a></p><span class="when mono">2002 to 2004</span></div>
+        <div class="stat"><div class="tag mono"><span>Training</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(104.32 50 50)"/></svg></div><div class="num">791</div><p>graduates in three professions: 151 in community eye health, 405 ophthalmic technicians and 235 optometrists.<a class="src" href="#s3">3</a></p><span class="when mono">PICO annual reports, to 2016</span></div>
+        <div class="stat"><div class="tag mono"><span>Districts</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(194.32 50 50)"/></svg></div><div class="num">36</div><p>hospital eye departments upgraded across Khyber Pakhtunkhwa: 6 teaching, 24 district and 6 tehsil hospitals.<a class="src" href="#s3">3</a></p><span class="when mono">To 2017</span></div>
+        <div class="stat"><div class="tag mono"><span>Eye bank</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(284.32 50 50)"/></svg></div><div class="num">700</div><p>corneal transplants through the Murad Eye Bank, as reported in the press. PICO to confirm.<a class="src" href="#s8">8</a></p><span class="when mono">To April 2026</span></div>
+        <div class="stat"><div class="tag mono"><span>Research</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(104.32 50 50)"/></svg></div><div class="num">46</div><p>papers in PubMed with PICO authors, ten of them from the national survey.<a class="src" href="#s4">4</a></p><span class="when mono">1998 to 2026</span></div>
+        <div class="stat"><div class="tag mono"><span>Trachoma</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(14.32 50 50)"/></svg></div><div class="num">2024</div><p>WHO validates Pakistan as free of trachoma as a public health problem. PICO mapped Karak, Mansehra and Mardan in 2015.<a class="src" href="#s6">6</a><a class="src" href="#s7">7</a></p><span class="when mono">1 October 2024</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap pad-b">
+      <div class="sec-head"><span class="ac">02</span><h2>From the director</h2><span class="mono">Director's message</span></div>
+      <div class="dir">
+        <figure><img src="d-director.jpg" alt="Dr Afzal Qadir, Director of PICO"><figcaption class="mono">Dr Afzal Qadir · Director since November 2026</figcaption></figure>
+        <div>
+          <blockquote>“PICO combines excellence in research and teaching and learning in all its undergraduate and post graduate study programs.”</blockquote>
+          <p class="dir-p">All PICO courses are based on rich and diverse curricula, which provide experiences that will challenge individuals, inspire ambition and develop the character and mind-set needed for success in the fields of Community Ophthalmology, General Public Health and Optometry.</p>
+          <p class="dir-n"><b>Dr Afzal Qadir</b><br><span class="mono">Director, Pakistan Institute of Community Ophthalmology</span></p>
+          <a class="more" href="#">Read the director's message →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap pad-b">
+      <div class="sec-head"><span class="ac">03</span><h2>Three things we do</h2><span class="mono">Education · Research · Service</span></div>
+      <div class="pillars">
+        <div class="pillar">
+          <img class="ph" src="k-students.jpg" alt="A group of students in white coats at the World Glaucoma Week camp." style="object-position:45% 35%">
+          <svg class="e" viewBox="0 0 5 5" aria-hidden="true"><path fill="currentColor" d="M0 0H5V1H1V2H5V3H1V4H5V5H0Z"/></svg>
+          <span class="mono">For students</span>
+          <h3>Education</h3>
+          <p>Degrees and diplomas in optometry, vision sciences and public health, taught beside a working eye department.</p>
+          <ul><li><a href="#">Programmes <span>→</span></a></li><li><a href="#">Admissions and merit lists <span>→</span></a></li><li><a href="#">Surgical and short courses <span>→</span></a></li></ul>
+        </div>
+        <div class="pillar">
+          <img class="ph" src="a-library.jpg" alt="Students reading in the PICO library.">
+          <svg class="e" viewBox="0 0 5 5" aria-hidden="true" style="transform:rotate(90deg)"><path fill="currentColor" d="M0 0H5V1H1V2H5V3H1V4H5V5H0Z"/></svg>
+          <span class="mono">For professionals and partners</span>
+          <h3>Research</h3>
+          <p>Population surveys, cataract outcomes, diabetic eye disease and child eye health. And a journal of our own.</p>
+          <ul><li><a href="#">Our papers <span>→</span></a></li><li><a href="#">JCCO, the journal <span>→</span></a></li><li><a href="#">Resource library <span>→</span></a></li></ul>
+        </div>
+        <div class="pillar">
+          <img class="ph" src="k-slitlamp.jpg" alt="A doctor examines an elderly man at a slit lamp." style="object-position:55% 35%">
+          <svg class="e" viewBox="0 0 5 5" aria-hidden="true" style="transform:rotate(270deg)"><path fill="currentColor" d="M0 0H5V1H1V2H5V3H1V4H5V5H0Z"/></svg>
+          <span class="mono">For patients and districts</span>
+          <h3>Community eye care</h3>
+          <p>Eye departments upgraded in district hospitals, free eye camps, and corneal transplants through the Murad Eye Bank.</p>
+          <ul><li><a href="#">District programme <span>→</span></a></li><li><a href="#">Eye camps <span>→</span></a></li><li><a href="#">Murad Eye Bank <span>→</span></a></li></ul>
+        </div>
+        <p class="e-note mono">The tumbling E tests the sight of people who cannot read. Community ophthalmology starts there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pro">
+    <div class="wrap pad-b">
+      <div class="sec-head"><span class="ac">04</span><h2>For eye-care professionals</h2><span class="mono">Papers · Journal · Checked links</span></div>
+      <div class="pro">
+        <div class="card">
+          <img class="cover" src="j-cover.jpg" alt="Cover of the current issue of JCCO.">
+          <span class="mono">From the journal · JCCO Vol. 4 No. 2 · July to December 2026</span>
+          <h3>Journal of Clinical and Community Ophthalmology</h3>
+          <ul class="list">
+            <li><a href="#">Preventing blindness due to diabetes in the developing countries: lessons learned from the Bangladesh health system</a><span class="mono">Editorial</span></li>
+            <li><a href="#">Comparison of efficacy of intravitreal ranibizumab and aflibercept in central serous chorioretinopathy</a><span class="mono">Original</span></li>
+            <li><a href="#">Frequency of ocular morbidity among female madrassa students</a><span class="mono">Original</span></li>
+            <li><a href="#">Comparison of intraocular pressure with and without central corneal thickness correction in diabetics</a><span class="mono">Original</span></li>
+          </ul>
+          <a class="more" href="#">All 8 issues →</a> &nbsp;&nbsp; <a class="more" href="#">Submit a manuscript →</a>
+        </div>
+        <div>
+          <span class="mono">Resource library · 60 links, each checked monthly</span>
+          <h3 style="font-size:var(--s9);font-weight:800;letter-spacing:-.015em;margin:8px 0 14px">Guidelines, data and free courses</h3>
+          <div class="chips"><span class="chip on">All</span><span class="chip">Data</span><span class="chip">Guidelines</span><span class="chip">Free courses</span><span class="chip">Journals</span><span class="chip">Professional bodies</span></div>
+          <ul class="list">
+            <li><a href="#">IAPB Vision Atlas: Pakistan</a><span class="mono">Data · Free</span></li>
+            <li><a href="#">World report on vision (WHO, 2019)</a><span class="mono">Guideline · Free</span></li>
+            <li><a href="#">Package of eye care interventions (WHO, 2022)</a><span class="mono">Guideline · Free</span></li>
+            <li><a href="#">Orbis Cybersight: courses and mentorship</a><span class="mono">Course · Sign-up</span></li>
+            <li><a href="#">Community Eye Health Journal</a><span class="mono">Journal · Free</span></li>
+          </ul>
+          <a class="more" href="#">Open the library →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap pad-b">
+      <div class="sec-head"><span class="ac">05</span><h2>Thirty years, in order</h2><span class="mono">Achievements, each with a source</span></div>
+      <div class="time">
+        <div><b>1994</b><p>First course, for ophthalmic technicians, starts in one room at Lady Reading Hospital.</p></div>
+        <div><b>1997</b><p>Runs the region's first one-year MSc in community ophthalmology.</p></div>
+        <div><b>2002</b><p>Fieldwork begins for the national blindness survey: 16,507 adults.</p></div>
+        <div><b>2004</b><p>Micro Surgical Training Centre opens.</p></div>
+        <div><b>2015</b><p>Trachoma mapped in Karak, Mansehra and Mardan.</p></div>
+        <div><b>2017</b><p>Doctor of Optometry programme begins.</p></div>
+        <div><b>2019</b><p>Five district blindness surveys led by PICO's deputy director.</p></div>
+        <div><b>2023</b><p>JCCO, the institute's own journal, publishes its first issue.</p></div>
+        <div class="hl"><b>2024</b><p>WHO validates the elimination of trachoma in Pakistan.</p></div>
+        <div><b>Next</b><p>A PhD in community eye health. <span class="draft" style="margin:0">Draft</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap pad-b">
+      <div class="sec-head"><span class="ac">06</span><h2>From the field</h2><span class="mono">News and photographs</span></div>
+      <div class="news">
+        <a href="#"><img src="a-screen1.jpg" alt="A PICO staff member tests a patient's eyes with an autorefractor."><span class="mono">Community eye care · 2013</span><b>Free eye screening at PICO</b><span class="mono">PICO archive</span></a>
+        <a href="#"><img src="a-grads2.jpg" alt="Graduates seated in gowns at the convocation."><span class="mono">Education · 8 March 2018</span><b>Graduates at the PICO convocation</b><span class="mono">PICO archive</span></a>
+        <a href="#"><img src="p-desk.jpg" alt="A doctor examines a woman's eye with an ophthalmoscope at a camp."><span class="mono">Community eye care · October 2022</span><b>World Sight Day camp in Charsadda: 700 people screened</b><span class="mono">Hayatabad Medical Complex</span></a>
+        <a href="#"><img src="k-walk2.jpg" alt="Students in white coats carry placards on an awareness walk."><span class="mono">Community eye care · March 2023</span><b>World Glaucoma Week awareness walk</b><span class="mono">Hayatabad Medical Complex</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner">
+    <div class="wrap pad-b">
+      <div class="sec-head"><span class="ac" style="color:#8fd0ab">07</span><span class="mono">Partnerships, in Pakistan and abroad</span><span></span></div>
+      <div class="partner-grid">
+        <div>
+          <h2>Partner with PICO</h2>
+          <p>We bring a teaching institute, a surgical training centre, an eye bank, survey teams and a network of district eye departments. Partners have brought funding, expertise and scale since the 1990s.</p>
+          <a class="btn btn-inv" href="#">How to work with us →</a>
+          <p class="names mono">Government of Khyber Pakhtunkhwa · Khyber Medical University · International Centre for Eye Health · Sightsavers · The Fred Hollows Foundation · CBM · Light for the World · IAPB</p>
+        </div>
+        <div>
+          <span class="mono">Where we want to go <span class="draft">Draft for the director</span></span>
+          <ul class="asp" style="margin-top:14px">
+            <li>A PhD programme in community eye health</li>
+            <li>A stronger Comprehensive Eye Care Cell for every district</li>
+            <li>Current, public data on eye care in Khyber Pakhtunkhwa</li>
+            <li>National recognition and indexing for our journal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sources" style="border-top:0">
+    <div class="wrap pad-b">
+      <div class="sec-head"><span class="ac">08</span><h2>Sources</h2><span class="mono">Checked 2 December 2026</span></div>
+      <ol>
+        <li id="s1">Jadoon MZ, et al. Prevalence of blindness and visual impairment in Pakistan. Invest Ophthalmol Vis Sci 2006;47(11):4749-55. PMID 17065483.</li>
+        <li id="s2">Dineen B, et al. Causes of blindness and visual impairment in Pakistan. Br J Ophthalmol 2007;91(8):1005-10. PMID 17229806.</li>
+        <li id="s3">PICO's own annual reports for 2014 to 2016 and its website, last updated 2017. Current figures to come from the director's office.</li>
+        <li id="s8">Dawn, April 2026, quoting PICO's eye bank officer and director.</li>
+        <li id="s4">PubMed search by author affiliation, 2 December 2026.</li>
+        <li id="s5">JCCO archive, jcco.pico.org.pk.</li>
+        <li id="s6">WHO news release, 1 October 2024.</li>
+        <li id="s7">Khan AA, et al. Prevalence of trachoma in Pakistan. Ophthalmic Epidemiol 2020;27(2):155-164. PMID 31916887.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap mono">
+  <span>© 2026 Pakistan Institute of Community Ophthalmology</span>
+  <span>Mockup. Wording and figures are for design review, not publication.</span>
+</footer>
+
+<script>
+document.querySelectorAll('.mockbar button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.documentElement.dataset.pal=b.dataset.pal;
+    document.querySelectorAll('.mockbar button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+  });
+});
+document.querySelectorAll('.sizer button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.sizer button').forEach(function(x){x.removeAttribute('aria-pressed')});
+    b.setAttribute('aria-pressed','true');
+    document.documentElement.style.setProperty('--u','calc(clamp(12px,1.11vw,16px) * '+b.dataset.u+')');
+  });
+});
+</script>
+</body>
+</html>
