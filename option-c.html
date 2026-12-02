@@ -212,11 +212,6 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
 }
 
 /* ---- round 5: partners, notices, footer ---- */
-.plogos{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
-.plogos li{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:20px 10px 14px;text-align:center;background:#fff;color:#14173B}
-.plogos .pl{display:grid;place-items:center;height:62px;width:100%}
-.plogos img{width:auto;height:auto;max-width:min(112px,100%);max-height:58px;object-fit:contain}
-.plogos .pn{line-height:1.3}
 .notices ul{list-style:none}
 .notices li{display:grid;grid-template-columns:clamp(92px,10vw,140px) minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:13px 0}
 .notices li a{font-weight:700;text-decoration:none}
@@ -237,12 +232,9 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
 .nl button{font:inherit;font-size:15px;font-weight:800;padding:11px 15px;border:0;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .foot-base{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:18px 34px}
-@media (max-width:1000px){.plogos{grid-template-columns:repeat(4,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:700px){.plogos{grid-template-columns:repeat(2,minmax(0,1fr))}.notices li{grid-template-columns:1fr;gap:3px}.foot-grid{grid-template-columns:1fr}.foot-base{padding-bottom:110px}}
+@media (max-width:1000px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.notices li{grid-template-columns:1fr;gap:3px}.foot-grid{grid-template-columns:1fr}.foot-base{padding-bottom:110px}}
 
-.plogos{gap:10px;margin-top:clamp(28px,4vw,52px)}
-.plogos li{border-radius:16px}
-.plogos .pn{font-size:12px;color:#3B4A43}
 .notices{margin-top:clamp(28px,4vw,48px)}
 .notices h3{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
 .notices ul{border-top:1px solid rgba(255,255,255,.4)}
@@ -256,6 +248,31 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
 .nl input{border-radius:999px;border-color:rgba(255,255,255,.45)}
 .nl button{background:var(--amber);color:#111;border-radius:999px}
 .foot-base{border-top:1px solid var(--line);color:var(--muted)}
+
+/* ---- round 6: partners as six results, then every partner's logo ---- */
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pcard{display:flex;flex-direction:column;min-width:0}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}
+.pc-logo{flex:none;display:block;width:132px;height:48px}
+.pc-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.pc-when,.nw{white-space:nowrap}
+.pband{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:center}
+.pband li{height:48px;min-width:0}
+.pband img{display:block;width:100%;height:100%;object-fit:contain}
+@media (max-width:980px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}.pband{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.pcards{grid-template-columns:1fr}}
+
+.pcards{gap:16px;margin-top:clamp(28px,4vw,52px)}
+.pcard{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:22px 24px 28px}
+.pc-logo{width:150px;height:56px;background:#fff;border-radius:12px;padding:8px 12px}
+.pc-logo img{object-position:center}
+.pc-name{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.pc-when{color:var(--green)}
+.pc-num{font-size:clamp(44px,5vw,76px);line-height:1;letter-spacing:-.045em;font-weight:800;font-variant-numeric:tabular-nums;color:var(--amber);margin-top:24px}
+.pcard h3{font-size:23px;letter-spacing:-.02em;line-height:1.15;font-weight:800;margin-top:10px}
+.pcard p{margin-top:10px;color:#DCE6E0;font-size:16px;line-height:1.45}
+.pall{margin-top:clamp(28px,4vw,48px);color:var(--muted)}
+.pband{background:#fff;border-radius:20px;padding:26px clamp(18px,2.6vw,38px);gap:24px clamp(14px,2.2vw,30px);margin-top:14px}
 
 /* ---- shared version: permanent label and phone-width fixes ---- */
 .mockbar b{font-weight:800}
@@ -305,7 +322,7 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
       <img class="scene" src="k-slitlamp.jpg" style="object-position:55% 36%" alt="A doctor examines an elderly man's eyes at a slit lamp during a PICO free eye camp. The picture starts blurred and yellowed, as cataract makes it, and clears as the page scrolls.">
       <div class="haze" aria-hidden="true"></div>
       <div class="shade" aria-hidden="true"></div>
-      <div class="fact"><b>51.5%</b><span>of blindness in Pakistan is caused by cataract.<a class="cite" href="#s2">2</a></span></div>
+      <div class="fact"><b>51.5%</b><span>of blindness in Pakistan is caused by cataract.<a class="cite" href="#s1">1</a></span></div>
       <div class="copy"><div class="wrap">
         <p class="kicker mono"><i></i><span id="kick">Seen through cataract</span></p>
         <h1>
@@ -332,10 +349,10 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
       <span class="eyebrow mono">PICO in numbers</span>
       <h2>Thirty years of training, measuring and treating.</h2>
       <div class="nums">
-        <div class="num"><b>16,507</b><p>adults examined in Pakistan's national blindness survey.<a class="cite" href="#s1">1</a></p><span class="mono">2002 to 2004</span></div>
+        <div class="num"><b>16,507</b><p>adults examined in Pakistan's national blindness survey.<a class="cite" href="#s2">2</a></p><span class="mono">2002 to 2004</span></div>
         <div class="num"><b>791</b><p>graduates in community eye health, ophthalmic technology and optometry.<a class="cite" href="#s3">3</a></p><span class="mono">PICO annual reports, to 2016</span></div>
         <div class="num"><b>36</b><p>hospital eye departments upgraded across Khyber Pakhtunkhwa.<a class="cite" href="#s3">3</a></p><span class="mono">To 2017</span></div>
-        <div class="num"><b>700</b><p>corneal transplants through the Murad Eye Bank, as reported in the press.<a class="cite" href="#s12">12</a></p><span class="mono">To April 2026 · PICO to confirm</span></div>
+        <div class="num"><b>700</b><p>corneal transplants through the Murad Eye Bank, as reported in the press.<a class="cite" href="#s4">4</a></p><span class="mono">To April 2026 · PICO to confirm</span></div>
       </div>
     </div>
   </section>
@@ -382,27 +399,27 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
           </div>
           <div class="panel" data-for="cataract">
             <b>51.5%</b>
-            <p class="what">of blindness in Pakistan is caused by cataract.<a class="cite" href="#s2">2</a></p>
+            <p class="what">of blindness in Pakistan is caused by cataract.<a class="cite" href="#s1">1</a></p>
             <p class="does"><span class="mono">What PICO does</span>The Micro Surgical Training Centre has trained 147 ophthalmologists in eye surgery since 2004.<a class="cite" href="#s3">3</a></p>
           </div>
           <div class="panel" data-for="glaucoma" hidden>
             <b>7.1%</b>
-            <p class="what">of blindness in Pakistan is caused by glaucoma, which takes the edges of sight first.<a class="cite" href="#s2">2</a></p>
+            <p class="what">of blindness in Pakistan is caused by glaucoma, which takes the edges of sight first.<a class="cite" href="#s1">1</a></p>
             <p class="does"><span class="mono">What PICO does</span>Free screening camps during World Glaucoma Week, in Peshawar and the districts.<a class="cite" href="#s3">3</a></p>
           </div>
           <div class="panel" data-for="dr" hidden>
             <b>21.1%</b>
-            <p class="what">of people aged 50 and over in Nowshera had diabetes when PICO's team surveyed the district in 2019.<a class="cite" href="#s11">11</a></p>
-            <p class="does"><span class="mono">What PICO does</span>Seven published papers on diabetic eye disease and on sharing its screening among eye-care workers.<a class="cite" href="#s4">4</a></p>
+            <p class="what">of people aged 50 and over in Nowshera had diabetes when PICO's team surveyed the district in 2019.<a class="cite" href="#s5">5</a></p>
+            <p class="does"><span class="mono">What PICO does</span>Seven published papers on diabetic eye disease and on sharing its screening among eye-care workers.<a class="cite" href="#s6">6</a></p>
           </div>
           <div class="panel" data-for="re" hidden>
             <b>15.1%</b>
-            <p class="what">of adults who needed spectacles had them.<a class="cite" href="#s9">9</a></p>
+            <p class="what">of adults who needed spectacles had them.<a class="cite" href="#s7">7</a></p>
             <p class="does"><span class="mono">What PICO does</span>Trains the optometrists who staff district hospitals across Khyber Pakhtunkhwa.<a class="cite" href="#s3">3</a></p>
           </div>
           <div class="panel" data-for="clear" hidden>
             <b>85.5%</b>
-            <p class="what">of blindness in Pakistan is avoidable.<a class="cite" href="#s2">2</a></p>
+            <p class="what">of blindness in Pakistan is avoidable.<a class="cite" href="#s1">1</a></p>
             <p class="does"><span class="mono">What PICO does</span>Trains the people, produces the evidence and takes eye care to the districts.</p>
           </div>
           <p class="fine">These are illustrations of how each condition affects sight, not clinical simulations.</p>
@@ -479,24 +496,34 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
   <section style="padding-top:0">
     <div class="wrap">
       <span class="eyebrow mono">Our partners</span>
-      <h2>The organisations PICO works with.</h2>
-      <ul class="plogos">
-        <li><span class="pl"><img src="pl-pakistan.svg" alt=""></span><span class="pn">Government of Pakistan</span></li>
-        <li><span class="pl"><img src="pl-kp.jpg" alt=""></span><span class="pn">Government of Khyber Pakhtunkhwa</span></li>
-        <li><span class="pl"><img src="pl-kmu.png" alt=""></span><span class="pn">Khyber Medical University</span></li>
-        <li><span class="pl"><img src="pl-who.svg" alt=""></span><span class="pn">World Health Organization</span></li>
-        <li><span class="pl"><img src="pl-lshtm.svg" alt=""></span><span class="pn">London School of Hygiene &amp; Tropical Medicine</span></li>
-        <li><span class="pl"><img src="pl-iceh.jpg" alt=""></span><span class="pn">International Centre for Eye Health</span></li>
-        <li><span class="pl"><img src="pl-iapb.png" alt=""></span><span class="pn">International Agency for the Prevention of Blindness</span></li>
-        <li><span class="pl"><img src="pl-v2020.png" alt=""></span><span class="pn">VISION 2020: The Right to Sight</span></li>
-        <li><span class="pl"><img src="pl-ico.png" alt=""></span><span class="pn">International Council of Ophthalmology</span></li>
-        <li><span class="pl"><img src="pl-cbm.svg" alt=""></span><span class="pn">CBM</span></li>
-        <li><span class="pl"><img src="pl-sightsavers.svg" alt=""></span><span class="pn">Sightsavers</span></li>
-        <li><span class="pl"><img src="pl-lftw.svg" alt=""></span><span class="pn">Light for the World</span></li>
-        <li><span class="pl"><img src="pl-fhf.jpg" alt=""></span><span class="pn">The Fred Hollows Foundation</span></li>
-        <li><span class="pl"><img src="pl-ecf.png" alt=""></span><span class="pn">Eye Care Foundation</span></li>
-        <li><span class="pl"><img src="pl-wilde.jpg" alt=""></span><span class="pn">Wilde Ganzen</span></li>
-        <li><span class="pl"><img src="pl-lions.svg" alt=""></span><span class="pn">Lions Clubs International</span></li>
+      <h2>What we have done together.</h2>
+      <p class="lede">Six partnerships and one result from each, every figure with its source.</p>
+      <div class="pcards">
+        <article class="pcard"><div class="pc-top"><span class="pc-logo"><img src="pl-sightsavers.svg" alt="Sightsavers"></span><span class="pc-when mono">Since 1989</span></div><div class="pc-num">US$1.25m</div><h3>for eye care in four districts</h3><p>Seeing is Believing, 2016 to 2019: funded by Standard Chartered and managed by Sightsavers, with PICO and The Fred Hollows Foundation as partners. 3,009 lady health workers were <span class="nw">trained.<a class="cite" href="#s8">8</a></span></p></article>
+        <article class="pcard"><div class="pc-top"><span class="pc-logo"><img src="pl-iceh.jpg" alt="International Centre for Eye Health"></span><span class="pc-when mono">Since 1988</span></div><div class="pc-num">10</div><h3>papers from the national survey</h3><p>Written with researchers at the London School of Hygiene and Tropical Medicine, home of the International Centre for Eye Health, which trained PICO's first community <span class="nw">ophthalmologist.<a class="cite" href="#s6">6</a></span></p></article>
+        <article class="pcard"><div class="pc-top"><span class="pc-logo"><img src="pl-cbm.svg" alt="CBM"></span><span class="pc-when mono">Since 1993</span></div><div class="pc-num">20,161</div><h3>lenses for cataract surgery</h3><p>Issued from PICO's lens bank to CBM's partner hospitals in Pakistan between 2001 and <span class="nw">2003.<a class="cite" href="#s9">9</a></span></p></article>
+        <article class="pcard"><div class="pc-top"><span class="pc-logo"><img src="pl-who.svg" alt="World Health Organization"></span><span class="pc-when mono">Since 1997</span></div><div class="pc-num">2</div><h3>PICO faculty in WHO's eye care package</h3><p>Credited as contributors to the Package of eye care interventions (2022). WHO recommended institute status for PICO in <span class="nw">1997.<a class="cite" href="#s10">10</a><a class="cite" href="#s3">3</a></span></p></article>
+        <article class="pcard"><div class="pc-top"><span class="pc-name">European Union</span><span class="pc-when mono">1999 to 2004</span></div><div class="pc-num">4.8m</div><h3>people covered by the <span class="nw">ten-district</span> programme</h3><p>Funded with Sightsavers across three districts and seven tribal agencies. The final evaluation found eye care “institutionalised at district level within the government <span class="nw">structure”.<a class="cite" href="#s11">11</a></span></p></article>
+        <article class="pcard"><div class="pc-top"><span class="pc-logo"><img src="pl-lions.svg" alt="Gulbahar Lions Club"></span><span class="pc-when mono">100th camp, 2017</span></div><div class="pc-num">100</div><h3>free eye camps</h3><p>Run with the Gulbahar Lions Club of Peshawar. The hundredth was held in April 2017, and patients who need surgery are operated on at PICO's training <span class="nw">centre.<a class="cite" href="#s12">12</a></span></p></article>
+      </div>
+      <p class="pall mono">All partners</p>
+      <ul class="pband" aria-label="All partners">
+        <li><img src="pl-pakistan.svg" alt="Government of Pakistan"></li>
+        <li><img src="pl-kp.jpg" alt="Government of Khyber Pakhtunkhwa"></li>
+        <li><img src="pl-kmu.png" alt="Khyber Medical University"></li>
+        <li><img src="pl-who.svg" alt="World Health Organization"></li>
+        <li><img src="pl-lshtm.svg" alt="London School of Hygiene and Tropical Medicine"></li>
+        <li><img src="pl-iceh.jpg" alt="International Centre for Eye Health"></li>
+        <li><img src="pl-iapb.png" alt="International Agency for the Prevention of Blindness"></li>
+        <li><img src="pl-ico.png" alt="International Council of Ophthalmology"></li>
+        <li><img src="pl-cbm.svg" alt="CBM"></li>
+        <li><img src="pl-sightsavers.svg" alt="Sightsavers"></li>
+        <li><img src="pl-lftw.svg" alt="Light for the World"></li>
+        <li><img src="pl-fhf.jpg" alt="The Fred Hollows Foundation"></li>
+        <li><img src="pl-ecf.png" alt="Eye Care Foundation"></li>
+        <li><img src="pl-wilde.jpg" alt="Wilde Ganzen"></li>
+        <li><img src="pl-lions.svg" alt="Lions Clubs International"></li>
+        <li><img src="pl-v2020.png" alt="VISION 2020: The Right to Sight"></li>
       </ul>
     </div>
   </section>
@@ -527,13 +554,18 @@ footer{border-top:1px solid var(--line);padding-block:26px 44px;display:flex;jus
       <span class="eyebrow mono">Notes and sources · checked 2 December 2026</span>
       <h2 style="font-size:36px">Every figure on this page.</h2>
       <ol>
-        <li id="s1">Jadoon MZ, et al. Prevalence of blindness and visual impairment in Pakistan. Invest Ophthalmol Vis Sci 2006;47(11):4749-55. PMID 17065483.</li>
-        <li id="s2">Dineen B, et al. Causes of blindness and visual impairment in Pakistan. Br J Ophthalmol 2007;91(8):1005-10. PMID 17229806.</li>
+        <li id="s1">Dineen B, et al. Causes of blindness and visual impairment in Pakistan. Br J Ophthalmol 2007;91(8):1005-10. PMID 17229806.</li>
+        <li id="s2">Jadoon MZ, et al. Prevalence of blindness and visual impairment in Pakistan. Invest Ophthalmol Vis Sci 2006;47(11):4749-55. PMID 17065483.</li>
         <li id="s3">PICO's own published figures and activity lists (pico.org.pk), last updated 2017 to 2019. Current figures to come from the director's office.</li>
-        <li id="s4">PubMed search by author affiliation, 2 December 2026.</li>
-        <li id="s9">Shah SP, et al. Refractive errors in the adult Pakistani population. Ophthalmic Epidemiol 2008;15(3):183-90. PMID 18569814.</li>
-        <li id="s12">Dawn, April 2026, quoting PICO's eye bank officer and director.</li>
-        <li id="s11">Jolley E, Jadoon Z, et al. Rapid Assessments of Avoidable Blindness in Sargodha, Nowshera, Rawalpindi and Quetta Districts in Pakistan. Sightsavers, November 2022.</li>
+        <li id="s4">Dawn, April 2026, quoting PICO's eye bank officer and director.</li>
+        <li id="s5">Jolley E, Jadoon Z, et al. Rapid Assessments of Avoidable Blindness in Sargodha, Nowshera, Rawalpindi and Quetta Districts in Pakistan. Sightsavers, November 2022.</li>
+        <li id="s6">PubMed search by author affiliation, 2 December 2026.</li>
+        <li id="s7">Shah SP, et al. Refractive errors in the adult Pakistani population. Ophthalmic Epidemiol 2008;15(3):183-90. PMID 18569814.</li>
+        <li id="s8">Eddis J, Azad A, et al. Mid-term review: A new vision for eye health in Pakistan's Khyber Pakhtunkhwa province. Sightsavers, July 2018. Lady health worker figure: Sightsavers research report, June 2020.</li>
+        <li id="s9">PICO website, lens bank page, as archived in November 2010.</li>
+        <li id="s10">World Health Organization. Package of eye care interventions. Geneva, May 2022.</li>
+        <li id="s11">PICO website, ten-district programme page, as archived in November 2010. Evaluation quoted in Khan MD. The Duke Elder lecture: the challenge of equitable eye care in Pakistan. Eye 2011;25(4):415-24.</li>
+        <li id="s12">PICO website, notice of the 100th free eye camp, April 2017.</li>
       </ol>
     </div>
   </section>

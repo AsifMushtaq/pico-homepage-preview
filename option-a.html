@@ -222,11 +222,6 @@ footer{border-top:1px solid var(--ink);padding-block:26px 40px;display:flex;just
 @media (max-width:860px){.v1 .lower{grid-template-columns:1fr}.v1 .badge{right:8px}}
 
 /* ---- round 5: partners, notices, footer ---- */
-.plogos{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr))}
-.plogos li{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;padding:20px 10px 14px;text-align:center;background:#fff;color:#14173B}
-.plogos .pl{display:grid;place-items:center;height:62px;width:100%}
-.plogos img{width:auto;height:auto;max-width:min(112px,100%);max-height:58px;object-fit:contain}
-.plogos .pn{line-height:1.3}
 .notices ul{list-style:none}
 .notices li{display:grid;grid-template-columns:clamp(92px,10vw,140px) minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:13px 0}
 .notices li a{font-weight:700;text-decoration:none}
@@ -247,12 +242,9 @@ footer{border-top:1px solid var(--ink);padding-block:26px 40px;display:flex;just
 .nl button{font:inherit;font-size:15px;font-weight:800;padding:11px 15px;border:0;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .foot-base{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding-block:18px 34px}
-@media (max-width:1000px){.plogos{grid-template-columns:repeat(4,minmax(0,1fr))}.foot-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:700px){.plogos{grid-template-columns:repeat(2,minmax(0,1fr))}.notices li{grid-template-columns:1fr;gap:3px}.foot-grid{grid-template-columns:1fr}.foot-base{padding-bottom:110px}}
+@media (max-width:1000px){.foot-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.notices li{grid-template-columns:1fr;gap:3px}.foot-grid{grid-template-columns:1fr}.foot-base{padding-bottom:110px}}
 
-.plogos{border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
-.plogos li{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.plogos .pn{font-family:var(--mono);font-size:calc(var(--u)*.6);letter-spacing:.04em;text-transform:uppercase;color:#4B5068}
 .notices{margin-top:calc(var(--u)*2.8)}
 .notices h3{font-size:var(--s9);font-weight:800;letter-spacing:-.015em;margin-bottom:12px}
 .notices ul{border-top:1px solid var(--ink)}
@@ -262,6 +254,32 @@ footer{border-top:1px solid var(--ink);padding-block:26px 40px;display:flex;just
 .site-foot h4{color:var(--green)}
 .nl button{background:var(--ink);color:#fff}
 .foot-base{border-top:1px solid var(--rule);color:var(--ink-2)}
+
+/* ---- round 6: partners as six results, then every partner's logo ---- */
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pcard{display:flex;flex-direction:column;min-width:0}
+.pc-top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}
+.pc-logo{flex:none;display:block;width:132px;height:48px}
+.pc-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}
+.pc-when,.nw{white-space:nowrap}
+.pband{list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));align-items:center}
+.pband li{height:48px;min-width:0}
+.pband img{display:block;width:100%;height:100%;object-fit:contain}
+@media (max-width:980px){.pcards{grid-template-columns:repeat(2,minmax(0,1fr))}.pband{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.pcards{grid-template-columns:1fr}}
+
+.pcards{border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.pcard{padding:calc(var(--u)*1.6) calc(var(--u)*1.6) calc(var(--u)*2);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.pc-logo img,.pband img{mix-blend-mode:multiply}
+.pc-name{font-size:var(--s9);font-weight:800;letter-spacing:-.015em;line-height:1.1}
+.pc-when{color:var(--ink-2)}
+.pc-num{font-weight:800;font-variant-numeric:tabular-nums;font-size:var(--s24);letter-spacing:-.035em;line-height:1;margin:calc(var(--u)*1.5) 0 calc(var(--u)*.55);color:var(--green)}
+.pcard h3{font-size:var(--s9);font-weight:800;letter-spacing:-.015em;line-height:1.15;margin-bottom:calc(var(--u)*.7)}
+.pcard p{max-width:42ch;color:var(--ink-2)}
+.pall{margin:calc(var(--u)*2.6) 0 calc(var(--u)*1);color:var(--ink-2)}
+.pband{border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.pband li{height:auto;padding:calc(var(--u)*1.1) calc(var(--u)*1);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.pband img{height:46px}
 
 /* ---- shared version: permanent label and phone-width fixes ---- */
 .mockbar b{font-weight:800}
@@ -349,11 +367,11 @@ footer{border-top:1px solid var(--ink);padding-block:26px 40px;display:flex;just
       <div class="sec-head"><span class="ac">01</span><h2>PICO in numbers</h2><span class="mono">Every figure carries its year and source</span></div>
       <div class="stats">
         <div class="stat"><div class="tag mono"><span>National survey</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(14.32 50 50)"/></svg></div><div class="num">16,507</div><p>adults examined in Pakistan's national blindness and visual impairment survey.<a class="src" href="#s1">1</a></p><span class="when mono">2002 to 2004</span></div>
-        <div class="stat"><div class="tag mono"><span>Training</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(104.32 50 50)"/></svg></div><div class="num">791</div><p>graduates in three professions: 151 in community eye health, 405 ophthalmic technicians and 235 optometrists.<a class="src" href="#s3">3</a></p><span class="when mono">PICO annual reports, to 2016</span></div>
-        <div class="stat"><div class="tag mono"><span>Districts</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(194.32 50 50)"/></svg></div><div class="num">36</div><p>hospital eye departments upgraded across Khyber Pakhtunkhwa: 6 teaching, 24 district and 6 tehsil hospitals.<a class="src" href="#s3">3</a></p><span class="when mono">To 2017</span></div>
-        <div class="stat"><div class="tag mono"><span>Eye bank</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(284.32 50 50)"/></svg></div><div class="num">700</div><p>corneal transplants through the Murad Eye Bank, as reported in the press. PICO to confirm.<a class="src" href="#s8">8</a></p><span class="when mono">To April 2026</span></div>
+        <div class="stat"><div class="tag mono"><span>Training</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(104.32 50 50)"/></svg></div><div class="num">791</div><p>graduates in three professions: 151 in community eye health, 405 ophthalmic technicians and 235 optometrists.<a class="src" href="#s2">2</a></p><span class="when mono">PICO annual reports, to 2016</span></div>
+        <div class="stat"><div class="tag mono"><span>Districts</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(194.32 50 50)"/></svg></div><div class="num">36</div><p>hospital eye departments upgraded across Khyber Pakhtunkhwa: 6 teaching, 24 district and 6 tehsil hospitals.<a class="src" href="#s2">2</a></p><span class="when mono">To 2017</span></div>
+        <div class="stat"><div class="tag mono"><span>Eye bank</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(284.32 50 50)"/></svg></div><div class="num">700</div><p>corneal transplants through the Murad Eye Bank, as reported in the press. PICO to confirm.<a class="src" href="#s3">3</a></p><span class="when mono">To April 2026</span></div>
         <div class="stat"><div class="tag mono"><span>Research</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(104.32 50 50)"/></svg></div><div class="num">46</div><p>papers in PubMed with PICO authors, ten of them from the national survey.<a class="src" href="#s4">4</a></p><span class="when mono">1998 to 2026</span></div>
-        <div class="stat"><div class="tag mono"><span>Trachoma</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(14.32 50 50)"/></svg></div><div class="num">2024</div><p>WHO validates Pakistan as free of trachoma as a public health problem. PICO mapped Karak, Mansehra and Mardan in 2015.<a class="src" href="#s6">6</a><a class="src" href="#s7">7</a></p><span class="when mono">1 October 2024</span></div>
+        <div class="stat"><div class="tag mono"><span>Trachoma</span><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="20" stroke-dasharray="231.33 20" transform="rotate(14.32 50 50)"/></svg></div><div class="num">2024</div><p>WHO validates Pakistan as free of trachoma as a public health problem. PICO mapped Karak, Mansehra and Mardan in 2015.<a class="src" href="#s5">5</a><a class="src" href="#s6">6</a></p><span class="when mono">1 October 2024</span></div>
       </div>
     </div>
   </section>
@@ -480,24 +498,33 @@ footer{border-top:1px solid var(--ink);padding-block:26px 40px;display:flex;just
 
   <section>
     <div class="wrap pad-b">
-      <div class="sec-head"><span class="ac">07</span><h2>Our partners</h2><span class="mono">Governments · Universities · Eye-health organisations</span></div>
-      <ul class="plogos">
-        <li><span class="pl"><img src="pl-pakistan.svg" alt=""></span><span class="pn">Government of Pakistan</span></li>
-        <li><span class="pl"><img src="pl-kp.jpg" alt=""></span><span class="pn">Government of Khyber Pakhtunkhwa</span></li>
-        <li><span class="pl"><img src="pl-kmu.png" alt=""></span><span class="pn">Khyber Medical University</span></li>
-        <li><span class="pl"><img src="pl-who.svg" alt=""></span><span class="pn">World Health Organization</span></li>
-        <li><span class="pl"><img src="pl-lshtm.svg" alt=""></span><span class="pn">London School of Hygiene &amp; Tropical Medicine</span></li>
-        <li><span class="pl"><img src="pl-iceh.jpg" alt=""></span><span class="pn">International Centre for Eye Health</span></li>
-        <li><span class="pl"><img src="pl-iapb.png" alt=""></span><span class="pn">International Agency for the Prevention of Blindness</span></li>
-        <li><span class="pl"><img src="pl-v2020.png" alt=""></span><span class="pn">VISION 2020: The Right to Sight</span></li>
-        <li><span class="pl"><img src="pl-ico.png" alt=""></span><span class="pn">International Council of Ophthalmology</span></li>
-        <li><span class="pl"><img src="pl-cbm.svg" alt=""></span><span class="pn">CBM</span></li>
-        <li><span class="pl"><img src="pl-sightsavers.svg" alt=""></span><span class="pn">Sightsavers</span></li>
-        <li><span class="pl"><img src="pl-lftw.svg" alt=""></span><span class="pn">Light for the World</span></li>
-        <li><span class="pl"><img src="pl-fhf.jpg" alt=""></span><span class="pn">The Fred Hollows Foundation</span></li>
-        <li><span class="pl"><img src="pl-ecf.png" alt=""></span><span class="pn">Eye Care Foundation</span></li>
-        <li><span class="pl"><img src="pl-wilde.jpg" alt=""></span><span class="pn">Wilde Ganzen</span></li>
-        <li><span class="pl"><img src="pl-lions.svg" alt=""></span><span class="pn">Lions Clubs International</span></li>
+      <div class="sec-head"><span class="ac">07</span><h2>Our partners</h2><span class="mono">What we have done together</span></div>
+      <div class="pcards">
+        <article class="pcard"><div class="pc-top"><span class="pc-logo"><img src="pl-sightsavers.svg" alt="Sightsavers"></span><span class="pc-when mono">Since 1989</span></div><div class="pc-num">US$1.25m</div><h3>for eye care in four districts</h3><p>Seeing is Believing, 2016 to 2019: funded by Standard Chartered and managed by Sightsavers, with PICO and The Fred Hollows Foundation as partners. 3,009 lady health workers were <span class="nw">trained.<a class="src" href="#s7">7</a></span></p></article>
+        <article class="pcard"><div class="pc-top"><span class="pc-logo"><img src="pl-iceh.jpg" alt="International Centre for Eye Health"></span><span class="pc-when mono">Since 1988</span></div><div class="pc-num">10</div><h3>papers from the national survey</h3><p>Written with researchers at the London School of Hygiene and Tropical Medicine, home of the International Centre for Eye Health, which trained PICO's first community <span class="nw">ophthalmologist.<a class="src" href="#s4">4</a></span></p></article>
+        <article class="pcard"><div class="pc-top"><span class="pc-logo"><img src="pl-cbm.svg" alt="CBM"></span><span class="pc-when mono">Since 1993</span></div><div class="pc-num">20,161</div><h3>lenses for cataract surgery</h3><p>Issued from PICO's lens bank to CBM's partner hospitals in Pakistan between 2001 and <span class="nw">2003.<a class="src" href="#s8">8</a></span></p></article>
+        <article class="pcard"><div class="pc-top"><span class="pc-logo"><img src="pl-who.svg" alt="World Health Organization"></span><span class="pc-when mono">Since 1997</span></div><div class="pc-num">2</div><h3>PICO faculty in WHO's eye care package</h3><p>Credited as contributors to the Package of eye care interventions (2022). WHO recommended institute status for PICO in <span class="nw">1997.<a class="src" href="#s9">9</a><a class="src" href="#s2">2</a></span></p></article>
+        <article class="pcard"><div class="pc-top"><span class="pc-name">European Union</span><span class="pc-when mono">1999 to 2004</span></div><div class="pc-num">4.8m</div><h3>people covered by the <span class="nw">ten-district</span> programme</h3><p>Funded with Sightsavers across three districts and seven tribal agencies. The final evaluation found eye care “institutionalised at district level within the government <span class="nw">structure”.<a class="src" href="#s10">10</a></span></p></article>
+        <article class="pcard"><div class="pc-top"><span class="pc-logo"><img src="pl-lions.svg" alt="Gulbahar Lions Club"></span><span class="pc-when mono">100th camp, 2017</span></div><div class="pc-num">100</div><h3>free eye camps</h3><p>Run with the Gulbahar Lions Club of Peshawar. The hundredth was held in April 2017, and patients who need surgery are operated on at PICO's training <span class="nw">centre.<a class="src" href="#s11">11</a></span></p></article>
+      </div>
+      <p class="pall mono">All partners</p>
+      <ul class="pband" aria-label="All partners">
+        <li><img src="pl-pakistan.svg" alt="Government of Pakistan"></li>
+        <li><img src="pl-kp.jpg" alt="Government of Khyber Pakhtunkhwa"></li>
+        <li><img src="pl-kmu.png" alt="Khyber Medical University"></li>
+        <li><img src="pl-who.svg" alt="World Health Organization"></li>
+        <li><img src="pl-lshtm.svg" alt="London School of Hygiene and Tropical Medicine"></li>
+        <li><img src="pl-iceh.jpg" alt="International Centre for Eye Health"></li>
+        <li><img src="pl-iapb.png" alt="International Agency for the Prevention of Blindness"></li>
+        <li><img src="pl-ico.png" alt="International Council of Ophthalmology"></li>
+        <li><img src="pl-cbm.svg" alt="CBM"></li>
+        <li><img src="pl-sightsavers.svg" alt="Sightsavers"></li>
+        <li><img src="pl-lftw.svg" alt="Light for the World"></li>
+        <li><img src="pl-fhf.jpg" alt="The Fred Hollows Foundation"></li>
+        <li><img src="pl-ecf.png" alt="Eye Care Foundation"></li>
+        <li><img src="pl-wilde.jpg" alt="Wilde Ganzen"></li>
+        <li><img src="pl-lions.svg" alt="Lions Clubs International"></li>
+        <li><img src="pl-v2020.png" alt="VISION 2020: The Right to Sight"></li>
       </ul>
     </div>
   </section>
@@ -530,13 +557,18 @@ footer{border-top:1px solid var(--ink);padding-block:26px 40px;display:flex;just
       <div class="sec-head"><span class="ac">09</span><h2>Sources</h2><span class="mono">Checked 2 December 2026</span></div>
       <ol>
         <li id="s1">Jadoon MZ, et al. Prevalence of blindness and visual impairment in Pakistan. Invest Ophthalmol Vis Sci 2006;47(11):4749-55. PMID 17065483.</li>
-        <li id="s2">Dineen B, et al. Causes of blindness and visual impairment in Pakistan. Br J Ophthalmol 2007;91(8):1005-10. PMID 17229806.</li>
-        <li id="s3">PICO's own annual reports for 2014 to 2016 and its website, last updated 2017. Current figures to come from the director's office.</li>
-        <li id="s8">Dawn, April 2026, quoting PICO's eye bank officer and director.</li>
+        <li id="s2">PICO's own annual reports for 2014 to 2016 and its website, last updated 2017. Current figures to come from the director's office.</li>
+        <li id="s3">Dawn, April 2026, quoting PICO's eye bank officer and director.</li>
         <li id="s4">PubMed search by author affiliation, 2 December 2026.</li>
-        <li id="s5">JCCO archive, jcco.pico.org.pk.</li>
-        <li id="s6">WHO news release, 1 October 2024.</li>
-        <li id="s7">Khan AA, et al. Prevalence of trachoma in Pakistan. Ophthalmic Epidemiol 2020;27(2):155-164. PMID 31916887.</li>
+        <li id="s5">WHO news release, 1 October 2024.</li>
+        <li id="s6">Khan AA, et al. Prevalence of trachoma in Pakistan. Ophthalmic Epidemiol 2020;27(2):155-164. PMID 31916887.</li>
+        <li id="s7">Eddis J, Azad A, et al. Mid-term review: A new vision for eye health in Pakistan's Khyber Pakhtunkhwa province. Sightsavers, July 2018. Lady health worker figure: Sightsavers research report, June 2020.</li>
+        <li id="s8">PICO website, lens bank page, as archived in November 2010.</li>
+        <li id="s9">World Health Organization. Package of eye care interventions. Geneva, May 2022.</li>
+        <li id="s10">PICO website, ten-district programme page, as archived in November 2010. Evaluation quoted in Khan MD. The Duke Elder lecture: the challenge of equitable eye care in Pakistan. Eye 2011;25(4):415-24.</li>
+        <li id="s11">PICO website, notice of the 100th free eye camp, April 2017.</li>
+        <li id="s12">Dineen B, et al. Causes of blindness and visual impairment in Pakistan. Br J Ophthalmol 2007;91(8):1005-10. PMID 17229806.</li>
+        <li id="s13">JCCO archive, jcco.pico.org.pk.</li>
       </ol>
     </div>
   </section>
